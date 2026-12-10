@@ -4,18 +4,18 @@ ARG PLUGIN_ROOT="$WP_SRC_ROOT/wp-content/plugins"
 ARG WP_LOG_ROOT=/var/log/wordpress
 ARG PLUGINS_BUCKET=wordpress-general/plugins
 ARG NODE_VERSION=20
-ARG PLUGIN_ACF="advanced-custom-fields-pro-6.8.12.zip"
+ARG PLUGIN_ACF="advanced-custom-fields-pro-6.8.13.zip"
 ARG PLUGIN_BROKEN_LINK_CHECKER="broken-link-checker-2.4.15.1.zip"
 ARG PLUGIN_DEFENDER="defender-pro-6.5.0.zip"
 ARG PLUGIN_EDITORIA11Y="editoria11y-accessibility-checker-3.0.9.zip"
-ARG PLUGIN_FORMINATOR="forminator-pro-1.58.6.zip"
+ARG PLUGIN_FORMINATOR="forminator-pro-1.59.0.zip"
 ARG PLUGIN_LIGHTBOX="gallery-block-lightbox-1.16.1.zip"
 ARG PLUGIN_HUMMINGBIRD="hummingbird-pro-4.1.0.zip"
 ARG PLUGIN_REDIRECTION="redirection-5.10.1.zip"
 ARG PLUGIN_SMTP_MAILER="smtp-mailer-1.1.28.zip"
-ARG PLUGIN_SMUSH="smush-pro-4.4.0.zip"
+ARG PLUGIN_SMUSH="smush-pro-4.4.1.zip"
 ARG PLUGIN_USER_ROLE_EDITOR="user-role-editor-4.68.zip"
-ARG PLUGIN_WPMUDEV_UPDATES="wpmu-dev-dashboard-5.0.3.zip"
+ARG PLUGIN_WPMUDEV_UPDATES="wpmu-dev-dashboard-5.0.4.zip"
 ARG UCDLIB_THEME_WP_NODE_IMAGE
 ARG UCDLIB_WP_PLUGINS_NODE_IMAGE
 
@@ -56,7 +56,7 @@ RUN gsutil cp gs://${PLUGINS_BUCKET}/advanced-custom-fields-pro/${PLUGIN_ACF} . 
 
 FROM ${UCDLIB_THEME_WP_NODE_IMAGE} AS ucdlib-theme-wp
 FROM ${UCDLIB_WP_PLUGINS_NODE_IMAGE} AS ucdlib-wp-plugins
-FROM wordpress:7.1.5 AS wordpress
+FROM wordpress:7.2 AS wordpress
 
 ARG WP_SRC_ROOT
 ENV WP_SRC_ROOT=${WP_SRC_ROOT}
