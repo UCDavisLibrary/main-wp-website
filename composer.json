@@ -16,13 +16,19 @@
       }
     ],
     "require": {
-      "timber/timber": "2.5.2",
+      "timber/timber": "2.6.0",
       "apereo/phpcas" : "^1.6.2",
       "elasticsearch/elasticsearch": "~7.0"
     },
     "config": {
       "allow-plugins": {
         "composer/installers":true
+      },
+      "policy": {
+        "advisories": {
+          "block": true,
+          "ignore-severity": ["low", "medium", "high"]
+        }
       }
     }
 }
